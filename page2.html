@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إشراقة - خدمات التجميل المتقدمة</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ============================================================
+                   GLOBAL RESET & BASE STYLES - IDENTICAL TO PAGE 1
+                   ============================================================ */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-blue: #1a5276;
+            --primary-blue-light: #2980b9;
+            --primary-blue-dark: #0e2f44;
+            --secondary-blue: #5dade2;
+            --accent-blue: #85c1e9;
+            --white: #ffffff;
+            --off-white: #f8f9fa;
+            --gray-100: #f0f2f5;
+            --gray-200: #e2e6ea;
+            --gray-300: #ced4da;
+            --gray-400: #adb5bd;
+            --gray-500: #6c757d;
+            --gray-600: #495057;
+            --gray-700: #343a40;
+            --gray-800: #212529;
+            --gold-accent: #c9a96e;
+            --gold-light: #e8d5a3;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.10);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.12);
+            --shadow-xl: 0 30px 80px rgba(0,0,0,0.18);
+            --glass-bg: rgba(255,255,255,0.15);
+            --glass-border: rgba(255,255,255,0.25);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --transition-fast: 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+            --transition-smooth: 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+            --transition-bounce: 0.6s cubic-bezier(0.68,-0.55,0.265,1.55);
+            --font-primary: 'Cairo', sans-serif;
+            --font-secondary: 'Tajawal', sans-serif;
+            --font-elegant: 'Playfair Display', serif;
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { font-family: var(--font-primary); background-color: var(--off-white); color: var(--gray-700); line-height: 1.8; overflow-x: hidden; direction: rtl; }
+        a { text-decoration: none; color: inherit; transition: var(--transition-fast); }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; width: 100%; }
+        .section-padding { padding: 100px 0; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 42px; font-weight: 800; color: var(--primary-blue-dark); margin-bottom: 16px; position: relative; display: inline-block; }
+        .section-title h2::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 80px; height: 3px; background: linear-gradient(90deg, var(--primary-blue), var(--gold-accent)); border-radius: 2px; }
+        .section-title p { font-size: 18px; color: var(--gray-500); max-width: 600px; margin: 20px auto 0; font-weight: 300; }
+
+        /* ============================================================
+                   ANIMATIONS - IDENTICAL TO PAGE 1
+                   ============================================================ */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes popupOpen { 0% { opacity: 0; transform: scale(0.85) translateY(30px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+        @keyframes popupClose { 0% { opacity: 1; transform: scale(1) translateY(0); } 100% { opacity: 0; transform: scale(0.85) translateY(30px); } }
+        @keyframes overlayFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes overlayFadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+        .animate-on-scroll { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+        .animate-on-scroll-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .animate-on-scroll-left.visible { opacity: 1; transform: translateX(0); }
+        .animate-on-scroll-right { opacity: 0; transform: translateX(50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .animate-on-scroll-right.visible { opacity: 1; transform: translateX(0); }
+        .animate-on-scroll-zoom { opacity: 0; transform: scale(0.9); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .animate-on-scroll-zoom.visible { opacity: 1; transform: scale(1); }
+
+        /* ============================================================
+                   STICKY HEADER - IDENTICAL TO PAGE 1
+                   ============================================================ */
+        .header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 18px 0; transition: var(--transition-smooth); background: transparent; }
+        .header.scrolled { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 4px 30px rgba(0,0,0,0.10); padding: 10px 0; border-bottom: 1px solid var(--gray-100); }
+        .header .container { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .header-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; direction: ltr; }
+        .header-logo .logo-icon { width: 50px; height: 50px; min-width: 50px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--white); box-shadow: 0 4px 15px rgba(26,82,118,0.3); transition: var(--transition-fast); flex-shrink: 0; }
+        .header.scrolled .header-logo .logo-icon { width: 42px; height: 42px; min-width: 42px; font-size: 20px; }
+        .header-logo .logo-text { font-size: 28px; font-weight: 800; color: var(--white); transition: var(--transition-fast); letter-spacing: 1px; white-space: nowrap; direction: rtl; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+        .header.scrolled .logo-text { color: var(--primary-blue-dark); font-size: 24px; text-shadow: none; }
+        .header-logo .logo-text span { color: var(--gold-accent); }
+        .header-nav { display: flex; align-items: center; justify-content: flex-end; gap: 24px; flex-shrink: 1; min-width: 0; }
+        .header-nav a { font-size: 15px; font-weight: 500; color: var(--white); position: relative; padding: 4px 0; transition: var(--transition-fast); font-family: var(--font-secondary); text-shadow: 0 1px 6px rgba(0,0,0,0.25); opacity: 1; visibility: visible; white-space: nowrap; flex-shrink: 0; }
+        .header.scrolled .header-nav a { color: var(--gray-700); text-shadow: none; }
+        .header-nav a::after { content: ''; position: absolute; bottom: -2px; right: 0; width: 0; height: 2px; background: var(--gold-accent); transition: var(--transition-fast); border-radius: 1px; }
+        .header-nav a:hover::after, .header-nav a.active::after { width: 100%; }
+        .header-nav a:hover { color: var(--gold-accent) !important; }
+        .header.scrolled .header-nav a:hover { color: var(--primary-blue) !important; }
+        .btn-book-header { padding: 10px 22px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); color: var(--white) !important; border: none; border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer; transition: var(--transition-fast); font-family: var(--font-primary); box-shadow: 0 4px 20px rgba(26,82,118,0.35); position: relative; overflow: hidden; white-space: nowrap; flex-shrink: 0; text-shadow: none !important; }
+        .btn-book-header::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: 0.5s; }
+        .btn-book-header:hover::before { left: 100%; }
+        .btn-book-header:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26,82,118,0.45); color: var(--white) !important; }
+        .menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; z-index: 1001; flex-shrink: 0; }
+        .menu-toggle span { width: 28px; height: 2.5px; background: var(--white); border-radius: 2px; transition: var(--transition-fast); display: block; }
+        .header.scrolled .menu-toggle span { background: var(--primary-blue-dark); }
+        .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .menu-toggle.active span:nth-child(2) { opacity: 0; }
+        .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* ============================================================
+                   PAGE 2: HERO - SUB PAGE BANNER
+                   ============================================================ */
+        .page-hero { position: relative; min-height: 50vh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--primary-blue-dark); }
+        .page-hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.40; z-index: 1; }
+        .page-hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(14,47,68,0.88) 0%, rgba(26,82,118,0.70) 50%, rgba(14,47,68,0.82) 100%); z-index: 2; }
+        .page-hero-content { position: relative; z-index: 3; text-align: center; padding: 120px 20px 60px; width: 100%; }
+        .page-hero-content .breadcrumb { display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; background: var(--glass-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 50px; color: rgba(255,255,255,0.8); font-size: 13px; margin-bottom: 20px; font-family: var(--font-secondary); }
+        .page-hero-content .breadcrumb a { color: var(--gold-accent); }
+        .page-hero-content h1 { font-size: 52px; font-weight: 900; color: var(--white); margin-bottom: 16px; text-shadow: 0 2px 30px rgba(0,0,0,0.25); }
+        .page-hero-content p { font-size: 18px; color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto; font-family: var(--font-secondary); }
+
+        /* ============================================================
+                   PAGE 2: PROFESSIONAL SERVICES SECTION
+                   ============================================================ */
+        .pro-services { background: var(--off-white); }
+        .pro-services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .pro-service-card { background: var(--white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition-smooth); border: 1px solid rgba(0,0,0,0.03); cursor: pointer; }
+        .pro-service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+        .pro-service-card .pro-service-image { width: 100%; height: 220px; object-fit: cover; transition: var(--transition-smooth); display: block; }
+        .pro-service-card:hover .pro-service-image { transform: scale(1.08); }
+        .pro-service-card .pro-service-body { padding: 28px 24px 30px; position: relative; }
+        .pro-service-card .pro-service-body .pro-service-icon { width: 56px; height: 56px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--white); margin-bottom: 16px; box-shadow: 0 4px 15px rgba(26,82,118,0.25); }
+        .pro-service-card .pro-service-body h3 { font-size: 20px; font-weight: 700; color: var(--primary-blue-dark); margin-bottom: 10px; }
+        .pro-service-card .pro-service-body p { font-size: 15px; color: var(--gray-500); line-height: 1.8; font-family: var(--font-secondary); margin-bottom: 18px; }
+        .btn-book-service { padding: 10px 28px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); color: var(--white); border: none; border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer; transition: var(--transition-fast); font-family: var(--font-primary); display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(26,82,118,0.25); position: relative; overflow: hidden; }
+        .btn-book-service::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: 0.5s; }
+        .btn-book-service:hover::before { left: 100%; }
+        .btn-book-service:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,82,118,0.4); }
+
+        /* ============================================================
+                   PAGE 2: BEFORE & AFTER GALLERY
+                   ============================================================ */
+        .ba-gallery { background: var(--white); }
+        .ba-gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .ba-gallery-item { position: relative; border-radius: var(--radius-md); overflow: hidden; cursor: pointer; box-shadow: var(--shadow-sm); aspect-ratio: 3 / 4; background: var(--gray-200); }
+        .ba-gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition-smooth); display: block; }
+        .ba-gallery-item:hover img { transform: scale(1.12); }
+        .ba-gallery-item .ba-gallery-label { position: absolute; top: 16px; left: 16px; padding: 6px 16px; background: var(--glass-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 50px; color: var(--white); font-size: 12px; font-weight: 600; letter-spacing: 1px; font-family: var(--font-secondary); pointer-events: none; }
+        .ba-gallery-item .ba-gallery-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(0deg, rgba(14,47,68,0.85) 0%, transparent 100%); opacity: 0; transition: var(--transition-smooth); pointer-events: none; }
+        .ba-gallery-item:hover .ba-gallery-overlay { opacity: 1; }
+        .ba-gallery-item .ba-gallery-overlay h4 { color: var(--white); font-size: 16px; font-weight: 600; }
+        .ba-gallery-item .ba-gallery-overlay span { color: var(--gold-accent); font-size: 13px; font-family: var(--font-secondary); }
+
+        /* ============================================================
+                   PAGE 2: CUSTOMER TESTIMONIALS
+                   ============================================================ */
+        .page2-testimonials { background: var(--off-white); }
+        .page2-testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .page2-testimonial-card { background: var(--white); border-radius: var(--radius-lg); padding: 35px 30px; box-shadow: var(--shadow-sm); transition: var(--transition-smooth); border: 1px solid rgba(0,0,0,0.03); }
+        .page2-testimonial-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+        .page2-testimonial-card .t-stars { display: flex; gap: 4px; margin-bottom: 14px; color: var(--gold-accent); font-size: 15px; }
+        .page2-testimonial-card p { font-size: 15px; color: var(--gray-500); line-height: 1.9; margin-bottom: 18px; font-family: var(--font-secondary); }
+        .page2-testimonial-card .t-author { display: flex; align-items: center; gap: 14px; padding-top: 14px; border-top: 1px solid var(--gray-100); }
+        .page2-testimonial-card .t-author img { width: 48px; height: 48px; min-width: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-blue); }
+        .page2-testimonial-card .t-author .t-info h4 { font-size: 16px; font-weight: 600; color: var(--primary-blue-dark); }
+        .page2-testimonial-card .t-author .t-info span { font-size: 13px; color: var(--gray-400); font-family: var(--font-secondary); }
+
+        /* ============================================================
+                   PAGE 2: STATISTICS SECTION
+                   ============================================================ */
+        .stats { background: linear-gradient(135deg, var(--primary-blue-dark), var(--primary-blue)); position: relative; overflow: hidden; }
+        .stats::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.03) 0%, transparent 60%); animation: float 15s ease-in-out infinite; pointer-events: none; }
+        .stats .section-title h2 { color: var(--white); }
+        .stats .section-title h2::after { background: linear-gradient(90deg, var(--gold-accent), var(--gold-light)); }
+        .stats .section-title p { color: rgba(255,255,255,0.6); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; position: relative; z-index: 1; }
+        .stat-card { background: var(--glass-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 36px 20px; text-align: center; transition: var(--transition-smooth); }
+        .stat-card:hover { transform: translateY(-10px); background: rgba(255,255,255,0.22); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+        .stat-card .stat-icon { width: 64px; height: 64px; margin: 0 auto 16px; background: rgba(255,255,255,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--gold-accent); transition: var(--transition-smooth); }
+        .stat-card:hover .stat-icon { background: var(--gold-accent); color: var(--primary-blue-dark); transform: rotateY(180deg); }
+        .stat-card .stat-number { font-size: 44px; font-weight: 800; color: var(--white); margin-bottom: 6px; font-family: var(--font-elegant); }
+        .stat-card .stat-number .stat-suffix { font-size: 28px; color: var(--gold-accent); }
+        .stat-card h4 { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+        .stat-card p { font-size: 13px; color: rgba(255,255,255,0.65); font-family: var(--font-secondary); }
+
+        /* ============================================================
+                   PAGE 2: CALL TO ACTION
+                   ============================================================ */
+        .page2-cta { background: linear-gradient(135deg, var(--primary-blue-dark), var(--primary-blue)); position: relative; overflow: hidden; padding: 80px 0; }
+        .page2-cta::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=1200&q=80') center/cover no-repeat; opacity: 0.06; pointer-events: none; }
+        .page2-cta-content { position: relative; z-index: 1; text-align: center; max-width: 700px; margin: 0 auto; padding: 0 20px; }
+        .page2-cta-content h2 { font-size: 40px; font-weight: 800; color: var(--white); margin-bottom: 16px; }
+        .page2-cta-content p { font-size: 18px; color: rgba(255,255,255,0.75); margin-bottom: 32px; font-family: var(--font-secondary); }
+        .btn-cta-gold { padding: 18px 50px; background: linear-gradient(135deg, var(--gold-accent), #d4af37); color: var(--primary-blue-dark); border: none; border-radius: 50px; font-size: 19px; font-weight: 700; cursor: pointer; transition: var(--transition-bounce); font-family: var(--font-primary); box-shadow: 0 8px 30px rgba(201,169,110,0.4); display: inline-flex; align-items: center; gap: 12px; position: relative; overflow: hidden; }
+        .btn-cta-gold::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: 0.6s; }
+        .btn-cta-gold:hover::before { left: 100%; }
+        .btn-cta-gold:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 16px 50px rgba(201,169,110,0.55); }
+
+        /* ============================================================
+                   PAGE 2: NAVIGATION BUTTONS
+                   ============================================================ */
+        .page2-nav { background: var(--white); padding: 40px 0; border-top: 1px solid var(--gray-100); }
+        .page2-nav .nav-buttons { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+        .btn-nav { display: inline-flex; align-items: center; gap: 12px; padding: 16px 36px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); color: var(--white); border: none; border-radius: 50px; font-size: 17px; font-weight: 700; cursor: pointer; transition: var(--transition-bounce); font-family: var(--font-primary); box-shadow: 0 8px 30px rgba(26,82,118,0.3); }
+        .btn-nav:hover { transform: translateY(-4px); box-shadow: 0 14px 45px rgba(26,82,118,0.45); }
+        .btn-nav-outline { background: transparent; color: var(--primary-blue); border: 2px solid var(--primary-blue); box-shadow: none; }
+        .btn-nav-outline:hover { background: var(--primary-blue); color: var(--white); box-shadow: 0 8px 30px rgba(26,82,118,0.3); }
+
+        /* ============================================================
+                   FOOTER - IDENTICAL TO PAGE 1
+                   ============================================================ */
+        .footer { background: var(--primary-blue-dark); color: var(--white); padding: 80px 0 30px; position: relative; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 50px; margin-bottom: 50px; }
+        .footer-brand .footer-logo { font-size: 28px; font-weight: 800; margin-bottom: 16px; color: var(--white); }
+        .footer-brand .footer-logo span { color: var(--gold-accent); }
+        .footer-brand p { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.8; font-family: var(--font-secondary); max-width: 320px; }
+        .footer h3 { font-size: 20px; font-weight: 700; margin-bottom: 20px; color: var(--white); position: relative; padding-bottom: 12px; }
+        .footer h3::after { content: ''; position: absolute; bottom: 0; right: 0; width: 40px; height: 2px; background: var(--gold-accent); border-radius: 1px; }
+        .footer-links ul { display: flex; flex-direction: column; gap: 12px; }
+        .footer-links ul li a { color: rgba(255,255,255,0.6); font-size: 15px; transition: var(--transition-fast); display: flex; align-items: center; gap: 8px; font-family: var(--font-secondary); }
+        .footer-links ul li a i { font-size: 12px; color: var(--gold-accent); flex-shrink: 0; }
+        .footer-links ul li a:hover { color: var(--gold-accent); padding-right: 5px; }
+        .footer-contact ul { display: flex; flex-direction: column; gap: 16px; }
+        .footer-contact ul li { display: flex; align-items: flex-start; gap: 12px; color: rgba(255,255,255,0.6); font-size: 15px; font-family: var(--font-secondary); }
+        .footer-contact ul li i { width: 36px; height: 36px; min-width: 36px; background: rgba(255,255,255,0.06); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold-accent); font-size: 15px; flex-shrink: 0; }
+        .footer-social { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+        .footer-social a { width: 42px; height: 42px; min-width: 42px; background: rgba(255,255,255,0.06); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); font-size: 18px; transition: var(--transition-fast); border: 1px solid rgba(255,255,255,0.08); }
+        .footer-social a:hover { background: var(--gold-accent); color: var(--primary-blue-dark); transform: translateY(-4px); box-shadow: 0 8px 25px rgba(201,169,110,0.3); border-color: var(--gold-accent); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 25px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .footer-bottom p { font-size: 14px; color: rgba(255,255,255,0.4); font-family: var(--font-secondary); }
+        .footer-bottom p a { color: var(--gold-accent); }
+        .footer-bottom p a:hover { text-decoration: underline; }
+
+        /* ============================================================
+                   FLOATING BOOKING BUTTON
+                   ============================================================ */
+        .floating-book-btn { position: fixed; bottom: 30px; left: 30px; z-index: 999; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); color: var(--white); border: none; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 8px 30px rgba(26,82,118,0.45); transition: var(--transition-bounce); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; animation: pulse 2s ease-in-out infinite; font-family: var(--font-primary); }
+        .floating-book-btn:hover { transform: scale(1.1); animation: none; box-shadow: 0 12px 40px rgba(26,82,118,0.6); }
+        .floating-book-btn i { font-size: 20px; }
+        .floating-book-btn span { font-size: 9px; letter-spacing: 0.5px; }
+        .floating-label { position: fixed; bottom: 50px; left: 100px; z-index: 999; background: var(--glass-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px 20px; color: var(--white); font-size: 14px; font-weight: 500; font-family: var(--font-secondary); box-shadow: 0 8px 30px rgba(0,0,0,0.15); opacity: 0; transform: translateX(-10px); transition: var(--transition-fast); pointer-events: none; }
+        .floating-label.show { opacity: 1; transform: translateX(0); }
+
+        /* ============================================================
+                   BOOKING POPUP (Service booking popup)
+                   ============================================================ */
+        .service-booking-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.60); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; animation: overlayFadeIn 0.35s ease forwards; }
+        .service-booking-overlay.closing { animation: overlayFadeOut 0.3s ease forwards; }
+        .service-booking-popup { background: var(--white); border-radius: var(--radius-xl); width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 44px 36px 36px; position: relative; box-shadow: var(--shadow-xl); animation: popupOpen 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+        .service-booking-overlay.closing .service-booking-popup { animation: popupClose 0.3s ease forwards; }
+        .service-booking-popup::-webkit-scrollbar { width: 6px; }
+        .service-booking-popup::-webkit-scrollbar-track { background: var(--gray-100); border-radius: 3px; }
+        .service-booking-popup::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+        .service-booking-popup .popup-close-svc { position: absolute; top: 16px; left: 16px; width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--gray-100); color: var(--gray-500); font-size: 15px; cursor: pointer; transition: var(--transition-fast); display: flex; align-items: center; justify-content: center; }
+        .service-booking-popup .popup-close-svc:hover { background: var(--gray-200); color: var(--gray-700); transform: rotate(90deg); }
+        .service-booking-popup .popup-header { text-align: center; margin-bottom: 24px; }
+        .service-booking-popup .popup-header .popup-icon { width: 56px; height: 56px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 24px; color: var(--white); box-shadow: 0 4px 20px rgba(26,82,118,0.3); }
+        .service-booking-popup .popup-header h3 { font-size: 22px; font-weight: 700; color: var(--primary-blue-dark); }
+        .service-booking-popup .popup-header p { font-size: 13px; color: var(--gray-400); font-family: var(--font-secondary); }
+        .svc-booking-form { display: flex; flex-direction: column; gap: 16px; }
+        .svc-booking-form .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .svc-booking-form .form-group label { font-size: 13px; font-weight: 600; color: var(--gray-600); display: flex; align-items: center; gap: 6px; }
+        .svc-booking-form .form-group label i { color: var(--primary-blue-light); font-size: 12px; }
+        .svc-booking-form .form-group input, .svc-booking-form .form-group select { padding: 13px 14px; border: 2px solid var(--gray-200); border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font-secondary); transition: var(--transition-fast); background: var(--off-white); color: var(--gray-700); direction: rtl; width: 100%; }
+        .svc-booking-form .form-group input:focus, .svc-booking-form .form-group select:focus { outline: none; border-color: var(--primary-blue); box-shadow: 0 0 0 4px rgba(26,82,118,0.08); background: var(--white); }
+        .btn-submit-booking { padding: 15px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); color: var(--white); border: none; border-radius: var(--radius-sm); font-size: 16px; font-weight: 700; cursor: pointer; transition: var(--transition-fast); font-family: var(--font-primary); box-shadow: 0 6px 25px rgba(26,82,118,0.3); display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+        .btn-submit-booking:hover { transform: translateY(-2px); box-shadow: 0 10px 35px rgba(26,82,118,0.4); }
+
+        /* ============================================================
+                   SCROLL TO TOP
+                   ============================================================ */
+        .scroll-top { position: fixed; bottom: 30px; right: 30px; z-index: 998; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light)); color: var(--white); border: none; font-size: 18px; cursor: pointer; box-shadow: 0 6px 25px rgba(26,82,118,0.35); transition: var(--transition-fast); opacity: 0; transform: translateY(20px); pointer-events: none; display: flex; align-items: center; justify-content: center; }
+        .scroll-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .scroll-top:hover { transform: translateY(-4px); box-shadow: 0 10px 35px rgba(26,82,118,0.5); }
+
+        /* ============================================================
+                   RESPONSIVE DESIGN
+                   ============================================================ */
+        @media (max-width: 1100px) { .header-nav { gap: 16px; } .header-nav a { font-size: 14px; } .btn-book-header { padding: 8px 16px; font-size: 13px; } }
+        @media (max-width: 1024px) { .pro-services-grid { grid-template-columns: repeat(2, 1fr); } .ba-gallery-grid { grid-template-columns: repeat(2, 1fr); } .stats-grid { grid-template-columns: repeat(2, 1fr); } .page2-testimonials-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; } .page-hero-content h1 { font-size: 42px; } .section-title h2 { font-size: 34px; } .header-nav { gap: 12px; } .header-nav a { font-size: 13px; } .btn-book-header { padding: 8px 14px; font-size: 12px; } }
+        @media (max-width: 768px) {
+            .header-nav { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); flex-direction: column; align-items: flex-start; padding: 100px 30px 30px; gap: 20px; transition: var(--transition-smooth); box-shadow: -10px 0 50px rgba(0,0,0,0.1); z-index: 1000; overflow-y: auto; }
+            .header-nav.open { right: 0; }
+            .header-nav a { color: var(--gray-700); font-size: 18px; text-shadow: none; opacity: 1; visibility: visible; display: block; }
+            .header.scrolled .header-nav a { color: var(--gray-700); text-shadow: none; }
+            .header-nav .btn-book-header { width: 100%; text-align: center; color: var(--white) !important; padding: 12px 20px; font-size: 15px; }
+            .menu-toggle { display: flex; }
+            .page-hero-content h1 { font-size: 30px; }
+            .page-hero-content p { font-size: 16px; }
+            .section-padding { padding: 60px 0; }
+            .section-title h2 { font-size: 28px; }
+            .section-title p { font-size: 16px; }
+            .pro-services-grid { grid-template-columns: 1fr; gap: 20px; }
+            .ba-gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .page2-testimonials-grid { grid-template-columns: 1fr; gap: 20px; }
+            .stats-grid { grid-template-columns: 1fr; gap: 20px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .page2-cta-content h2 { font-size: 26px; }
+            .floating-book-btn { width: 52px; height: 52px; bottom: 20px; left: 20px; }
+            .floating-label { display: none; }
+            .scroll-top { bottom: 20px; right: 20px; width: 42px; height: 42px; font-size: 16px; }
+            .service-booking-popup { padding: 36px 20px 28px; }
+            .page2-nav .nav-buttons { flex-direction: column; align-items: center; }
+            .btn-nav { width: 100%; max-width: 300px; justify-content: center; }
+        }
+        @media (max-width: 480px) { .page-hero-content h1 { font-size: 24px; } .section-title h2 { font-size: 24px; } .ba-gallery-grid { grid-template-columns: 1fr; } .header-logo .logo-text { font-size: 22px; } .header.scrolled .header-logo .logo-text { font-size: 20px; } }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    HEADER - IDENTICAL TO PAGE 1
+    ============================================================ -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-logo">
+                <div class="logo-icon"><i class="fas fa-spa"></i></div>
+                <div class="logo-text">إشر<span>اقة</span></div>
+            </div>
+            <nav class="header-nav" id="headerNav">
+                <a href="index.html">الرئيسية</a>
+                <a href="#services" class="active">الخدمات</a>
+                <a href="#ba-gallery">قبل وبعد</a>
+                <a href="#page2-testimonials">آراء العملاء</a>
+                <a href="#footer">اتصل بنا</a>
+                <button class="btn-book-header" onclick="openServiceBooking()">
+                    <i class="fas fa-calendar-check"></i> احجز موعدك
+                </button>
+            </nav>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    PAGE HERO / BANNER
+    ============================================================ -->
+    <section class="page-hero">
+        <img class="page-hero-bg" src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=1600&q=80" alt="خدمات التجميل المتقدمة" loading="eager">
+        <div class="page-hero-overlay"></div>
+        <div class="page-hero-content">
+            <div class="breadcrumb">
+                <a href="index.html">الرئيسية</a>
+                <i class="fas fa-chevron-left" style="font-size:10px;"></i>
+                <span>خدمات التجميل المتقدمة</span>
+            </div>
+            <h1>خدمات التجميل المتقدمة</h1>
+            <p>أحدث التقنيات والعلاجات المتطورة للعناية ببشرتك وجمالك بأيدي خبراء معتمدين</p>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    PROFESSIONAL SERVICES SECTION
+    ============================================================ -->
+    <section class="pro-services section-padding" id="services">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>خدماتنا المتقدمة</h2>
+                <p>نقدم أحدث تقنيات التجميل والعناية بالبشرة لنتائج مذهلة تدوم طويلاً</p>
+            </div>
+            <div class="pro-services-grid">
+                <div class="pro-service-card animate-on-scroll" style="transition-delay:0.1s;">
+                    <img class="pro-service-image" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="تنظيف البشرة" loading="lazy">
+                    <div class="pro-service-body">
+                        <div class="pro-service-icon"><i class="fas fa-spa"></i></div>
+                        <h3>تنظيف البشرة</h3>
+                        <p>جلسة متكاملة لتنظيف البشرة بعمق باستخدام أحدث الأجهزة والمنتجات الطبيعية. نتخلص من الشوائب والرؤوس السوداء ونعيد لبشرتك نضارتها.</p>
+                        <button class="btn-book-service" onclick="openServiceBooking('تنظيف البشرة')"><i class="fas fa-calendar-check"></i> احجز الآن</button>
+                    </div>
+                </div>
+                <div class="pro-service-card animate-on-scroll" style="transition-delay:0.2s;">
+                    <img class="pro-service-image" src="https://images.unsplash.com/photo-1621607512214-68297480165e?w=600&q=80" alt="جلسات الليزر" loading="lazy">
+                    <div class="pro-service-body">
+                        <div class="pro-service-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>جلسات الليزر</h3>
+                        <p>أحدث تقنيات الليزر الآمنة لعلاج مشاكل البشرة المختلفة، بما في ذلك إزالة الشعر الزائد وتوحيد لون البشرة وعلاج الندبات وآثار حب الشباب.</p>
+                        <button class="btn-book-service" onclick="openServiceBooking('جلسات الليزر')"><i class="fas fa-calendar-check"></i> احجز الآن</button>
+                    </div>
+                </div>
+                <div class="pro-service-card animate-on-scroll" style="transition-delay:0.3s;">
+                    <img class="pro-service-image" src="https://images.unsplash.com/photo-1633681926035-ec1ac984418a?w=600&q=80" alt="الهيدرافيشل" loading="lazy">
+                    <div class="pro-service-body">
+                        <div class="pro-service-icon"><i class="fas fa-water"></i></div>
+                        <h3>الهيدرافيشل</h3>
+                        <p>تقنية متطورة تجمع بين التنظيف العميق والتقشير اللطيف وترطيب البشرة في جلسة واحدة. مثالية لجميع أنواع البشرة وتمنحك نتائج فورية ومذهلة.</p>
+                        <button class="btn-book-service" onclick="openServiceBooking('الهيدرافيشل')"><i class="fas fa-calendar-check"></i> احجز الآن</button>
+                    </div>
+                </div>
+                <div class="pro-service-card animate-on-scroll" style="transition-delay:0.4s;">
+                    <img class="pro-service-image" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80" alt="التقشير الكيميائي" loading="lazy">
+                    <div class="pro-service-body">
+                        <div class="pro-service-icon"><i class="fas fa-flask"></i></div>
+                        <h3>التقشير الكيميائي</h3>
+                        <p>علاج متقدم لإزالة خلايا الجلد الميتة وتحفيز تجديد البشرة. يساعد على تقليل التجاعيد والبقع الداكنة وتوحيد لون البشرة بشكل ملحوظ.</p>
+                        <button class="btn-book-service" onclick="openServiceBooking('التقشير الكيميائي')"><i class="fas fa-calendar-check"></i> احجز الآن</button>
+                    </div>
+                </div>
+                <div class="pro-service-card animate-on-scroll" style="transition-delay:0.5s;">
+                    <img class="pro-service-image" src="https://images.unsplash.com/photo-1621607512214-68297480165e?w=600&q=80" alt="إزالة الشعر بالليزر" loading="lazy">
+                    <div class="pro-service-body">
+                        <div class="pro-service-icon"><i class="fas fa-hand-sparkles"></i></div>
+                        <h3>إزالة الشعر بالليزر</h3>
+                        <p>تقنية ليزر متطورة وآمنة لإزالة الشعر الزائد بشكل دائم. نستخدم أحدث أجهزة الليزر العالمية لضمان نتائج فعالة مع أقصى درجات الأمان.</p>
+                        <button class="btn-book-service" onclick="openServiceBooking('إزالة الشعر بالليزر')"><i class="fas fa-calendar-check"></i> احجز الآن</button>
+                    </div>
+                </div>
+                <div class="pro-service-card animate-on-scroll" style="transition-delay:0.6s;">
+                    <img class="pro-service-image" src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=600&q=80" alt="العناية بالبشرة" loading="lazy">
+                    <div class="pro-service-body">
+                        <div class="pro-service-icon"><i class="fas fa-leaf"></i></div>
+                        <h3>العناية بالبشرة</h3>
+                        <p>برامج عناية متكاملة ومخصصة لنوع بشرتك تشمل التنظيف والتغذية والترطيب العميق باستخدام منتجات طبيعية عضوية عالية الجودة ومعتمدة دولياً.</p>
+                        <button class="btn-book-service" onclick="openServiceBooking('العناية بالبشرة')"><i class="fas fa-calendar-check"></i> احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    STATISTICS SECTION
+    ============================================================ -->
+    <section class="stats section-padding" id="stats">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>إشراقة في أرقام</h2>
+                <p>الأرقام تتحدث عن نفسها - ثقة عملائنا هي نجاحنا الحقيقي</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card animate-on-scroll-zoom" style="transition-delay:0.1s;">
+                    <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                    <div class="stat-number"><span class="stat-counter" data-target="15000">0</span><span class="stat-suffix">+</span></div>
+                    <h4>عميلة سعيدة</h4>
+                    <p>أكثر من 15 ألف عميلة وثقن بنا واخترن إشراقة للعناية بجمالهن</p>
+                </div>
+                <div class="stat-card animate-on-scroll-zoom" style="transition-delay:0.2s;">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-number"><span class="stat-counter" data-target="35000">0</span><span class="stat-suffix">+</span></div>
+                    <h4>جلسة تجميل</h4>
+                    <p>أكثر من 35 ألف جلسة علاجية ناجحة بأعلى معايير الجودة والاحترافية</p>
+                </div>
+                <div class="stat-card animate-on-scroll-zoom" style="transition-delay:0.3s;">
+                    <div class="stat-icon"><i class="fas fa-user-md"></i></div>
+                    <div class="stat-number"><span class="stat-counter" data-target="25">0</span><span class="stat-suffix">+</span></div>
+                    <h4>خبير تجميل</h4>
+                    <p>نخبة من أمهر وأكفأ خبراء التجميل المعتمدين دولياً لتقديم أفضل الخدمات</p>
+                </div>
+                <div class="stat-card animate-on-scroll-zoom" style="transition-delay:0.4s;">
+                    <div class="stat-icon"><i class="fas fa-award"></i></div>
+                    <div class="stat-number"><span class="stat-counter" data-target="15">0</span><span class="stat-suffix">+</span></div>
+                    <h4>سنوات من الخبرة</h4>
+                    <p>أكثر من 15 عاماً من التميز والريادة في مجال التجميل والعناية بالبشرة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    BEFORE & AFTER GALLERY
+    ============================================================ -->
+    <section class="ba-gallery section-padding" id="ba-gallery">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>قبل وبعد</h2>
+                <p>نتائج حقيقية لعميلاتنا - شاهد بنفسك الفرق المذهل مع علاجات إشراقة المتقدمة</p>
+            </div>
+            <div class="ba-gallery-grid">
+                <div class="ba-gallery-item animate-on-scroll-zoom" style="transition-delay:0.1s;">
+                    <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&q=80" alt="قبل وبعد علاج البشرة" loading="lazy">
+                    <div class="ba-gallery-label"><i class="fas fa-star"></i> نتائج مذهلة</div>
+                    <div class="ba-gallery-overlay">
+                        <h4>علاج البشرة الدهنية</h4>
+                        <span>نتائج بعد 6 جلسات</span>
+                    </div>
+                </div>
+                <div class="ba-gallery-item animate-on-scroll-zoom" style="transition-delay:0.2s;">
+                    <img src="https://images.unsplash.com/photo-1633681926035-ec1ac984418a?w=600&q=80" alt="قبل وبعد تنظيف البشرة" loading="lazy">
+                    <div class="ba-gallery-label"><i class="fas fa-star"></i> تحسن ملحوظ</div>
+                    <div class="ba-gallery-overlay">
+                        <h4>تنظيف عميق للبشرة</h4>
+                        <span>نتائج بعد 3 جلسات</span>
+                    </div>
+                </div>
+                <div class="ba-gallery-item animate-on-scroll-zoom" style="transition-delay:0.3s;">
+                    <img src="https://images.unsplash.com/photo-1621607512214-68297480165e?w=600&q=80" alt="قبل وبعد إزالة الشعر بالليزر" loading="lazy">
+                    <div class="ba-gallery-label"><i class="fas fa-star"></i> نتائج دائمة</div>
+                    <div class="ba-gallery-overlay">
+                        <h4>إزالة الشعر بالليزر</h4>
+                        <span>نتائج بعد 8 جلسات</span>
+                    </div>
+                </div>
+                <div class="ba-gallery-item animate-on-scroll-zoom" style="transition-delay:0.4s;">
+                    <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=600&q=80" alt="قبل وبعد العناية بالبشرة" loading="lazy">
+                    <div class="ba-gallery-label"><i class="fas fa-star"></i> إشراقة تامة</div>
+                    <div class="ba-gallery-overlay">
+                        <h4>العناية المتكاملة</h4>
+                        <span>نتائج بعد شهر من العلاج</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CUSTOMER TESTIMONIALS
+    ============================================================ -->
+    <section class="page2-testimonials section-padding" id="page2-testimonials">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>آراء عميلاتنا</h2>
+                <p>ما تقوله عميلاتنا عن تجربتهن مع خدماتنا المتقدمة في إشراقة</p>
+            </div>
+            <div class="page2-testimonials-grid">
+                <div class="page2-testimonial-card animate-on-scroll" style="transition-delay:0.1s;">
+                    <div class="t-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>جربت جلسات الهيدرافيشل في إشراقة وكانت تجربة رائعة! بشرتي أصبحت ناعمة ومشرقة بشكل لا يصدق. الفريق محترف جداً والأجواء راقية ومريحة. أنصح الجميع بتجربة هذه الخدمة المذهلة.</p>
+                    <div class="t-author">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="صورة العميلة" loading="lazy">
+                        <div class="t-info">
+                            <h4>هدى الغامدي</h4>
+                            <span>جربت الهيدرافيشل</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="page2-testimonial-card animate-on-scroll" style="transition-delay:0.2s;">
+                    <div class="t-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>أفضل مركز لعلاجات الليزر في الرياض! بعد ٨ جلسات فقط تخلصت تماماً من الشعر الزائد. النتائج فاقت توقعاتي والأسعار مناسبة جداً مقارنة بالجودة العالية التي تقدمونها. شكراً إشراقة!</p>
+                    <div class="t-author">
+                        <img src="https://images.unsplash.com/photo-1597223557154-721c1cecc4b0?w=100&q=80" alt="صورة العميلة" loading="lazy">
+                        <div class="t-info">
+                            <h4>نوف القحطاني</h4>
+                            <span>جربت الليزر</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="page2-testimonial-card animate-on-scroll" style="transition-delay:0.3s;">
+                    <div class="t-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>التقشير الكيميائي في إشراقة غير بشرتي تماماً! تخلصت من البقع الداكنة وآثار حب الشباب التي كنت أعاني منها لسنوات. الخبيرة كانت رائعة وشرحت لي كل خطوة. سأبقى عميلة وفية لهذا المكان الرائع.</p>
+                    <div class="t-author">
+                        <img src="https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=100&q=80" alt="صورة العميلة" loading="lazy">
+                        <div class="t-info">
+                            <h4>جواهر الدوسري</h4>
+                            <span>جربت التقشير الكيميائي</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CALL TO ACTION
+    ============================================================ -->
+    <section class="page2-cta" id="page2-cta">
+        <div class="container">
+            <div class="page2-cta-content animate-on-scroll-zoom">
+                <h2>انطلقي في رحلة الجمال اليوم</h2>
+                <p>احجزي موعدكِ الآن مع فريق الخبراء في إشراقة وابدأي رحلتك نحو بشرة مثالية وجمال متألق. ننتظركِ بكل شوق!</p>
+                <button class="btn-cta-gold" onclick="openServiceBooking()">
+                    <i class="fas fa-calendar-alt"></i> احجزي موعدكِ الآن
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    NAVIGATION BUTTONS
+    ============================================================ -->
+    <div class="page2-nav">
+        <div class="container">
+            <div class="nav-buttons">
+                <button class="btn-nav btn-nav-outline" onclick="window.location.href='index.html'">
+                    <i class="fas fa-arrow-right"></i> الصفحة السابقة: الرئيسية
+                </button>
+                <button class="btn-nav" onclick="alert('سيتم توجيهك إلى الصفحة التالية قريباً')">
+                    الصفحة التالية: العروض والباقات <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    FOOTER - IDENTICAL TO PAGE 1
+    ============================================================ -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand animate-on-scroll">
+                    <div class="footer-logo"><i class="fas fa-spa"></i> إشر<span>اقة</span></div>
+                    <p>المركز العربي الفاخر للعناية بالبشرة والتجميل. نقدم خدمات عالية الجودة بأيدي نخبة من أمهر خبراء التجميل المعتمدين في بيئة راقية ومريحة.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="سناب شات"><i class="fab fa-snapchat-ghost"></i></a>
+                        <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links animate-on-scroll" style="transition-delay:0.1s;">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
+                        <li><a href="#ba-gallery"><i class="fas fa-chevron-left"></i> قبل وبعد</a></li>
+                        <li><a href="#page2-testimonials"><i class="fas fa-chevron-left"></i> آراء العملاء</a></li>
+                        <li><a href="#stats"><i class="fas fa-chevron-left"></i> إشراقة في أرقام</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links animate-on-scroll" style="transition-delay:0.2s;">
+                    <h3>خدماتنا</h3>
+                    <ul>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> تنظيف البشرة</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> جلسات الليزر</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> الهيدرافيشل</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> التقشير الكيميائي</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> إزالة الشعر بالليزر</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact animate-on-scroll" style="transition-delay:0.3s;">
+                    <h3>معلومات الاتصال</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> شارع الملك فهد، الرياض، المملكة العربية السعودية</li>
+                        <li><i class="fas fa-phone-alt"></i> +966 55 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@ishraqa.com.sa</li>
+                        <li><i class="fas fa-clock"></i> السبت - الخميس: 9:00 صباحاً - 9:00 مساءً</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 <a href="#">إشراقة</a> - جميع الحقوق محفوظة</p>
+                <p>صُمم بعناية <i class="fas fa-heart" style="color:var(--gold-accent);"></i> لإشراقة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    FLOATING BOOKING BUTTON
+    ============================================================ -->
+    <button class="floating-book-btn" id="floatingBookBtn" onclick="openServiceBooking()">
+        <i class="fas fa-calendar-check"></i>
+        <span>احجزي</span>
+    </button>
+    <div class="floating-label" id="floatingLabel"><i class="fas fa-arrow-left"></i> احجزي موعدكِ الآن</div>
+
+    <!-- ============================================================
+    SCROLL TO TOP BUTTON
+    ============================================================ -->
+    <button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- ============================================================
+    SERVICE BOOKING POPUP
+    ============================================================ -->
+    <div class="service-booking-overlay" id="serviceBookingOverlay">
+        <div class="service-booking-popup">
+            <button class="popup-close-svc" onclick="closeServiceBooking()"><i class="fas fa-times"></i></button>
+            <div class="popup-header">
+                <div class="popup-icon"><i class="fas fa-spa"></i></div>
+                <h3>حجز موعد</h3>
+                <p id="popupServiceName">احجزي موعدكِ للخدمة المطلوبة</p>
+            </div>
+            <form class="svc-booking-form" id="svcBookingForm" onsubmit="submitServiceBooking(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> الاسم الكامل</label>
+                    <input type="text" id="svcName" placeholder="أدخلي اسمكِ الكامل" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> رقم الجوال</label>
+                    <input type="tel" id="svcPhone" placeholder="05xxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-concierge-bell"></i> الخدمة</label>
+                    <select id="svcService" required>
+                        <option value="" disabled selected>اختاري الخدمة</option>
+                        <option>تنظيف البشرة</option>
+                        <option>جلسات الليزر</option>
+                        <option>الهيدرافيشل</option>
+                        <option>التقشير الكيميائي</option>
+                        <option>إزالة الشعر بالليزر</option>
+                        <option>العناية بالبشرة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-day"></i> التاريخ المفضل</label>
+                    <input type="date" id="svcDate" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> الوقت المفضل</label>
+                    <input type="time" id="svcTime" required>
+                </div>
+                <button type="submit" class="btn-submit-booking">
+                    <i class="fas fa-check-circle"></i> تأكيد الحجز
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // HEADER SCROLL
+            var header = document.getElementById('header');
+            function handleHeaderScroll() {
+                if (window.scrollY > 80) header.classList.add('scrolled');
+                else header.classList.remove('scrolled');
+            }
+            window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+            handleHeaderScroll();
+
+            // MOBILE MENU
+            var menuToggle = document.getElementById('menuToggle');
+            var headerNav = document.getElementById('headerNav');
+            window.toggleMenu = function() {
+                menuToggle.classList.toggle('active');
+                headerNav.classList.toggle('open');
+            };
+            headerNav.querySelectorAll('a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    menuToggle.classList.remove('active');
+                    headerNav.classList.remove('open');
+                });
+            });
+            document.addEventListener('click', function(e) {
+                if (!header.contains(e.target) && headerNav.classList.contains('open')) {
+                    menuToggle.classList.remove('active');
+                    headerNav.classList.remove('open');
+                }
+            });
+
+            // SCROLL ANIMATIONS
+            var animateElements = document.querySelectorAll('.animate-on-scroll, .animate-on-scroll-left, .animate-on-scroll-right, .animate-on-scroll-zoom');
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { root: null, rootMargin: '0px 0px -80px 0px', threshold: 0.1 });
+            animateElements.forEach(function(el) { observer.observe(el); });
+
+            // ANIMATED COUNTERS
+            var countersAnimated = false;
+            var counterElements = document.querySelectorAll('.stat-counter');
+            function animateCounters() {
+                if (countersAnimated) return;
+                var statsSection = document.getElementById('stats');
+                var rect = statsSection.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100 && rect.bottom > 0) {
+                    countersAnimated = true;
+                    counterElements.forEach(function(counter) {
+                        var target = parseInt(counter.getAttribute('data-target'), 10);
+                        var duration = 2000;
+                        var startTime = performance.now();
+                        function updateCounter(currentTime) {
+                            var elapsed = currentTime - startTime;
+                            var progress = Math.min(elapsed / duration, 1);
+                            var eased = 1 - Math.pow(1 - progress, 3);
+                            var currentValue = Math.round(eased * target);
+                            counter.textContent = currentValue.toLocaleString();
+                            if (progress < 1) requestAnimationFrame(updateCounter);
+                            else counter.textContent = target.toLocaleString();
+                        }
+                        requestAnimationFrame(updateCounter);
+                    });
+                }
+            }
+            window.addEventListener('scroll', animateCounters, { passive: true });
+            window.addEventListener('load', function() { setTimeout(animateCounters, 500); });
+
+            // SCROLL TO TOP
+            var scrollTopBtn = document.getElementById('scrollTopBtn');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 500) scrollTopBtn.classList.add('show');
+                else scrollTopBtn.classList.remove('show');
+            }, { passive: true });
+
+            // FLOATING LABEL
+            var floatingLabel = document.getElementById('floatingLabel');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) floatingLabel.classList.add('show');
+                else floatingLabel.classList.remove('show');
+            }, { passive: true });
+
+            // SERVICE BOOKING POPUP
+            var bookingOverlay = document.getElementById('serviceBookingOverlay');
+            var serviceSelect = document.getElementById('svcService');
+            var popupServiceName = document.getElementById('popupServiceName');
+
+            window.openServiceBooking = function(serviceName) {
+                if (serviceName && serviceSelect) {
+                    serviceSelect.value = serviceName;
+                    popupServiceName.textContent = 'احجزي موعدكِ لخدمة: ' + serviceName;
+                } else {
+                    serviceSelect.selectedIndex = 0;
+                    popupServiceName.textContent = 'احجزي موعدكِ للخدمة المطلوبة';
+                }
+                bookingOverlay.style.display = 'flex';
+                bookingOverlay.classList.remove('closing');
+                document.body.style.overflow = 'hidden';
+            };
+
+            window.closeServiceBooking = function() {
+                bookingOverlay.classList.add('closing');
+                document.body.style.overflow = '';
+                setTimeout(function() {
+                    bookingOverlay.style.display = 'none';
+                    bookingOverlay.classList.remove('closing');
+                }, 300);
+            };
+
+            bookingOverlay.addEventListener('click', function(e) {
+                if (e.target === bookingOverlay) closeServiceBooking();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && bookingOverlay.style.display === 'flex') closeServiceBooking();
+            });
+
+            // BOOKING FORM SUBMIT
+            window.submitServiceBooking = function(e) {
+                e.preventDefault();
+                var confirmBtn = e.target.querySelector('.btn-submit-booking');
+                var originalText = confirmBtn.innerHTML;
+                confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري تأكيد الحجز...';
+                confirmBtn.disabled = true;
+                setTimeout(function() {
+                    confirmBtn.innerHTML = '<i class="fas fa-check-circle"></i> تم تأكيد الحجز بنجاح!';
+                    confirmBtn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+                    setTimeout(function() {
+                        closeServiceBooking();
+                        e.target.reset();
+                        confirmBtn.innerHTML = originalText;
+                        confirmBtn.style.background = '';
+                        confirmBtn.disabled = false;
+                        alert('✅ تم تأكيد حجزك في مركز إشراقة بنجاح!\nسنقوم بالتواصل معك قريباً لتأكيد الموعد.');
+                    }, 1500);
+                }, 2000);
+            };
+
+            // SMOOTH SCROLL FOR NAV LINKS
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    var targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    var targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        var headerHeight = header.offsetHeight;
+                        var targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
+                        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // ACTIVE NAV LINK ON SCROLL
+            var sections = document.querySelectorAll('section[id]');
+            var navLinks = headerNav.querySelectorAll('a[href^="#"]');
+            function updateActiveNavLink() {
+                var current = '';
+                sections.forEach(function(section) {
+                    var sectionTop = section.offsetTop - 200;
+                    var sectionHeight = section.offsetHeight;
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(function(link) {
+                    link.classList.remove('active');
+                    var href = link.getAttribute('href').substring(1);
+                    if (href === current) link.classList.add('active');
+                });
+            }
+            window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+
+        })();
+    </script>
+</body>
+</html>
+
